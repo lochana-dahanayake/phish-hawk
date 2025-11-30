@@ -1,0 +1,15 @@
+# Python Virtual Environment
+.venv/
+venv/
+__pycache__/
+
+# Datasets - NEVER commit large data files
+*.csv
+
+# Trained Models - These are build artifacts, not source code
+*.pth
+*.pkl
+
+# IDE specific
+.idea/
+*.iml

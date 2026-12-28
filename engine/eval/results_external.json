@@ -1,0 +1,74 @@
+[
+  {
+    "set": "daveyd_challenge (hand-written)",
+    "n": 40,
+    "accuracy": 0.975,
+    "phish_caught": 1.0,
+    "phish_marked_phishing": 0.95,
+    "legit_flagged": 0.05,
+    "legit_marked_phishing": 0.05
+  },
+  {
+    "set": "daveyd_test (BEC, hijacks, payroll)",
+    "n": 120,
+    "accuracy": 0.9917,
+    "phish_caught": 0.9808,
+    "phish_marked_phishing": 0.8846,
+    "legit_flagged": 0.0,
+    "legit_marked_phishing": 0.0
+  },
+  {
+    "set": "infosec4tc",
+    "n": 120,
+    "accuracy": 1.0,
+    "phish_caught": 1.0,
+    "phish_marked_phishing": 1.0,
+    "legit_flagged": 0.0,
+    "legit_marked_phishing": 0.0
+  },
+  {
+    "set": "real modern mail, no headers (legit only)",
+    "n": 57,
+    "accuracy": 0.8246,
+    "phish_caught": null,
+    "phish_marked_phishing": null,
+    "legit_flagged": 0.1754,
+    "legit_marked_phishing": 0.0526
+  },
+  {
+    "set": "  same mail, verified unknown sender",
+    "n": 57,
+    "accuracy": 0.8596,
+    "phish_caught": null,
+    "phish_marked_phishing": null,
+    "legit_flagged": 0.1404,
+    "legit_marked_phishing": 0.0351
+  },
+  {
+    "set": "  same mail, verified well-known sender",
+    "n": 57,
+    "accuracy": 0.9649,
+    "phish_caught": null,
+    "phish_marked_phishing": null,
+    "legit_flagged": 0.0351,
+    "legit_marked_phishing": 0.0175
+  },
+  {
+    "set": "tamarillo_val English*",
+    "n": 93,
+    "accuracy": 0.9355,
+    "phish_caught": 0.9787,
+    "phish_marked_phishing": 0.9787,
+    "legit_flagged": 0.1087,
+    "legit_marked_phishing": 0.0217
+  },
+  {
+    "set": "tamarillo_val 9 other languages*",
+    "n": 77,
+    "accuracy": 0.8312,
+    "phish_caught": 0.9211,
+    "phish_marked_phishing": 0.7632,
+    "legit_flagged": 0.2564,
+    "legit_marked_phishing": 0.0769
+  }
+]

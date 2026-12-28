@@ -1,0 +1,30 @@
+# Python Virtual Environment
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+
+# Datasets - never commit large data files (re-create with data/download.py + train/build_dataset.py)
+*.csv
+data/raw/
+data/cache/
+data/*.parquet
+
+# Trained models - build artifacts, not source (re-create with train/*.py)
+*.pth
+*.pkl
+models/text/
+models/*.joblib
+models/*.log
+
+# Evaluation scratch output
+eval/misses.json
+
+# IDE specific
+.idea/
+*.iml
+models/text_v*/
+models/text_blend/
+models/text_onnx/
+eval/misses.*.json
+eval/results*.[0-9].json

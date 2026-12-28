@@ -5,6 +5,8 @@
 Paste or upload a suspicious email and see whether it is phishing, with the exact words, links and
 sender details that give it away highlighted in the message itself.
 
+**Try it: [phish-hawk.onrender.com](https://phish-hawk.onrender.com)** (free hosting, so the first visit can take a minute or so to wake it up)
+
 ![A phishing email marked up by Phish-Hawk](docs/report.png)
 
 ## What it does

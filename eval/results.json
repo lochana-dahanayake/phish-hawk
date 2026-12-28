@@ -1,0 +1,92 @@
+[
+  {
+    "set": "challenge",
+    "n": 48,
+    "accuracy": 1.0,
+    "phish_caught": 1.0,
+    "phish_marked_phishing": 1.0,
+    "legit_flagged": 0.0,
+    "legit_marked_phishing": 0.0
+  },
+  {
+    "set": "ood/darkknight",
+    "n": 200,
+    "accuracy": 0.945,
+    "phish_caught": 0.9,
+    "phish_marked_phishing": 0.52,
+    "legit_flagged": 0.01,
+    "legit_marked_phishing": 0.0
+  },
+  {
+    "set": "ood/nazario",
+    "n": 267,
+    "accuracy": 0.9139,
+    "phish_caught": 0.9139,
+    "phish_marked_phishing": 0.5618,
+    "legit_flagged": null,
+    "legit_marked_phishing": null
+  },
+  {
+    "set": "test/ceas08",
+    "n": 600,
+    "accuracy": 0.99,
+    "phish_caught": 0.9902,
+    "phish_marked_phishing": 0.0951,
+    "legit_flagged": 0.0102,
+    "legit_marked_phishing": 0.0
+  },
+  {
+    "set": "test/llm_gpt",
+    "n": 346,
+    "accuracy": 0.9942,
+    "phish_caught": 0.9917,
+    "phish_marked_phishing": 0.9298,
+    "legit_flagged": 0.0,
+    "legit_marked_phishing": 0.0
+  },
+  {
+    "set": "test/nazario",
+    "n": 170,
+    "accuracy": 0.9941,
+    "phish_caught": 0.9909,
+    "phish_marked_phishing": 0.7091,
+    "legit_flagged": 0.0,
+    "legit_marked_phishing": 0.0
+  },
+  {
+    "set": "test/nigerian",
+    "n": 390,
+    "accuracy": 0.9872,
+    "phish_caught": 0.988,
+    "phish_marked_phishing": 0.6024,
+    "legit_flagged": 0.0172,
+    "legit_marked_phishing": 0.0
+  },
+  {
+    "set": "test/spamassassin",
+    "n": 563,
+    "accuracy": 0.9663,
+    "phish_caught": 0.9419,
+    "phish_marked_phishing": 0.3256,
+    "legit_flagged": 0.023,
+    "legit_marked_phishing": 0.0153
+  },
+  {
+    "set": "test/synthetic",
+    "n": 600,
+    "accuracy": 1.0,
+    "phish_caught": 1.0,
+    "phish_marked_phishing": 0.9828,
+    "legit_flagged": 0.0,
+    "legit_marked_phishing": 0.0
+  },
+  {
+    "set": "test/trec07",
+    "n": 600,
+    "accuracy": 0.985,
+    "phish_caught": 0.9836,
+    "phish_marked_phishing": 0.1612,
+    "legit_flagged": 0.0135,
+    "legit_marked_phishing": 0.0
+  }
+]

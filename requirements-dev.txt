@@ -1,0 +1,10 @@
+# Training, evaluation and tests. For a CUDA GPU, install that PyTorch build first: https://pytorch.org/get-started/locally/
+-r requirements.txt
+torch>=2.5
+transformers>=4.48,<5
+accelerate
+onnx
+pandas
+pyarrow
+huggingface_hub
+pytest

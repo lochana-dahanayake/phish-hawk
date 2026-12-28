@@ -1,0 +1,688 @@
+# Phish-Hawk challenge set: hand-written MODERN emails (2020s style) used as a
+# sanity benchmark. None of these appear in any training data.
+# Format: a line "=== <phish|legit> | <category> | <id>" followed by the raw email.
+# Phishing samples use invented look-alike domains; they are test fixtures only.
+=== phish | credential-harvest | m365-password-expiry
+From: Microsoft 365 Team <no-reply@micros0ft-securelogin.com>
+Reply-To: helpdesk@micros0ft-securelogin.com
+To: j.perera@contoso-corp.com
+Subject: Action Required: Your password expires today
+Authentication-Results: mx.contoso-corp.com; spf=fail smtp.mailfrom=micros0ft-securelogin.com; dkim=none; dmarc=fail
+
+Dear User,
+
+Your Microsoft 365 password is set to expire today. To avoid losing access to your mailbox, you must confirm your current password within 24 hours.
+
+Keep my current password: http://micros0ft-securelogin.com/owa/auth/login.php?user=j.perera@contoso-corp.com
+
+Failure to verify will result in permanent suspension of your account.
+
+Microsoft Account Team
+=== phish | credential-harvest | paypal-limited
+From: "PayPal Support" <service@paypa1-resolution-center.com>
+To: customer@example.org
+Subject: Your account has been limited
+Authentication-Results: mx.example.org; spf=softfail; dkim=fail; dmarc=fail
+
+Dear Customer,
+
+We noticed unusual activity in your PayPal account. For your protection we have temporarily limited what you can do with the account until you confirm your identity.
+
+<a href="http://paypa1-resolution-center.com/signin?cmd=_login-run">https://www.paypal.com/signin</a>
+
+Please log in and complete the verification steps. If we do not hear from you within 48 hours your account will be closed permanently.
+
+Sincerely,
+PayPal
+=== phish | delivery-scam | dhl-customs-fee
+From: DHL Express <tracking@dhl-parcel-redelivery.top>
+To: nimal@example.org
+Subject: Your package is on hold - customs fee unpaid (LK284719302)
+
+Hello,
+
+We attempted to deliver your parcel today but it is being held at our depot because of an unpaid customs fee of $2.99.
+
+Pay the fee now to schedule redelivery: https://dhl-parcel-redelivery.top/pay/LK284719302
+
+If the fee is not paid within 3 days the parcel will be returned to the sender.
+
+DHL Express Customer Service
+=== phish | bec | ceo-gift-cards
+From: David Chen <ceo.davidchen.office@gmail.com>
+To: accounts@brightpath-logistics.com
+Subject: quick task
+
+Hi,
+
+Are you at your desk? I'm heading into a board meeting and can't take calls. I need you to pick up 6 Apple gift cards, $100 each, for a client presentation this afternoon. Scratch the backs and email me photos of the codes as soon as you have them. I'll reimburse you today.
+
+Keep this between us for now, it's a surprise for the team.
+
+David
+Sent from my iPhone
+=== phish | bec | vendor-bank-change
+From: Accounts Receivable <billing@northwind-supp1ies.com>
+Reply-To: ar.northwind@outlook.com
+To: ap@brightpath-logistics.com
+Subject: RE: Invoice 44871 - updated remittance details
+
+Good morning,
+
+Please be advised that due to an ongoing audit our usual bank account is temporarily unable to receive payments. Kindly process invoice 44871 ($38,450.00) and all future payments to our new account below:
+
+Bank: First Meridian
+Account name: NW Holdings Ltd
+Account number: 004417829931
+Routing: 026009593
+
+Please confirm once the transfer has been made today as this is now overdue.
+
+Regards,
+Angela Morris
+Accounts Receivable
+=== phish | credential-harvest | netflix-payment
+From: Netflix <info@netfIix-billing-update.com>
+To: member@example.org
+Subject: Payment declined - update your billing information
+
+Hi,
+
+We were unable to process your last payment and your membership will be cancelled today. Update your payment details now to keep watching.
+
+UPDATE ACCOUNT NOW: http://bit.ly/3xNfLx9
+
+– The Netflix Team
+=== phish | credential-harvest | apple-id-locked
+From: Apple Support <appleid@id-apple-verification.support>
+To: user@example.org
+Subject: Your Apple ID has been locked for security reasons
+
+Dear Customer,
+
+Your Apple ID was used to sign in to iCloud from a new device in Moscow, Russia. If this was not you, your account has been locked and you must verify your identity immediately.
+
+Verify now: https://id-apple-verification.support/unlock?session=8f2a91
+
+If you do not verify within 12 hours your Apple ID will be permanently disabled.
+
+Apple Support
+=== phish | credential-harvest | bank-ip-url
+From: Commercial Bank Online <alerts@combank-online-secure.info>
+To: customer@example.org
+Subject: Security Alert: Unusual sign-in detected
+
+Dear valued customer,
+
+We detected an unauthorized login attempt on your online banking profile. Your access has been restricted. To restore access please confirm your card number, PIN and one time password at the secure link below.
+
+http://185.220.101.47/combank/login/verify.html
+
+This link expires in 2 hours.
+
+Commercial Bank Security Department
+=== phish | credential-harvest | docusign-fake
+From: DocuSign <dse@docusign-documents.work>
+To: finance@brightpath-logistics.com
+Subject: Completed: Please review and sign - Q4 Settlement Agreement.pdf
+
+You have received a document to review and sign.
+
+REVIEW DOCUMENT: https://docusign-documents.work/s/q4-settlement?email=finance@brightpath-logistics.com
+
+Sign in with your work email and password to view this secure document. This message was sent to you by Legal Dept via DocuSign Electronic Signature Service.
+=== phish | credential-harvest | hr-payroll-update
+From: HR Department <hr-notifications@payroll-portal-update.com>
+To: staff@brightpath-logistics.com
+Subject: Mandatory: Confirm your direct deposit details before payroll runs
+
+All staff,
+
+As part of our migration to the new payroll system every employee must re-validate their direct deposit and login details before Friday. Employees who do not complete validation will not receive this month's salary.
+
+Validate here: https://payroll-portal-update.com/brightpath/login
+
+Human Resources
+=== phish | refund-scam | tax-refund
+From: Inland Revenue Department <refunds@ird-gov-refund.online>
+To: taxpayer@example.org
+Subject: You are eligible for a tax refund of Rs. 48,250.00
+
+Dear Taxpayer,
+
+After the last annual calculation of your fiscal activity we have determined that you are eligible to receive a tax refund of Rs. 48,250.00. Please submit the refund request and allow 3 working days for processing.
+
+To access your refund, click here and enter your bank card details: http://ird-gov-refund.online/claim
+
+Note: a refund can be delayed for a variety of reasons, for example submitting invalid records or applying after the deadline.
+=== phish | crypto | wallet-seed
+From: MetaMask Support <support@metamask-walletsync.io>
+To: holder@example.org
+Subject: Wallet verification required - funds at risk
+
+Dear user,
+
+Due to new KYC regulations all MetaMask wallets must be verified. Unverified wallets will be suspended and funds may be lost.
+
+Verify your wallet by entering your 12-word secret recovery phrase here: https://metamask-walletsync.io/restore
+
+Thank you,
+MetaMask Team
+=== phish | credential-harvest | linkedin-fake
+From: LinkedIn <messages-noreply@linkedin-mail-alerts.net>
+To: user@example.org
+Subject: You appeared in 9 searches this week - 1 new message from a recruiter
+
+Hi,
+
+A recruiter from Google sent you a message about a Senior Engineer opening. Your inbox is almost full, sign in to read it.
+
+<a href="https://xn--linkedn-m2a.com/login?redir=inbox">View message</a>
+
+LinkedIn Corporation
+=== phish | attachment | voicemail-html
+From: Voice Message Service <voicemail@voip-notify-center.com>
+To: reception@brightpath-logistics.com
+Subject: New voicemail (0:43) from +94 11 2 441 902
+
+You received a new voice message.
+
+Caller: +94 11 2 441 902
+Duration: 00:43
+Received: Today 09:12
+
+Open the attached file Play_Voicemail_0043.html and sign in with your email password to listen to the message.
+=== phish | cloud-abuse | sharepoint-cloud-storage
+From: SharePoint Online <no-reply@sharepointonline-files.com>
+To: maria@brightpath-logistics.com
+Subject: Dilshan shared "Salary Review 2026.xlsx" with you
+
+Dilshan Fernando shared a file with you.
+
+Salary Review 2026.xlsx
+
+Open: https://firebasestorage.googleapis.com/v0/b/sp-auth-91aa.appspot.com/o/index.html?alt=media&token=77ab
+
+This link will only work for maria@brightpath-logistics.com. Enter your Office 365 credentials when prompted.
+=== phish | callback | geek-squad-invoice
+From: Geek Squad Billing <billing.dept.8812@gmail.com>
+To: customer@example.org
+Subject: Invoice #GS-77812 - Your subscription has been renewed
+
+Dear Customer,
+
+Thank you for renewing your Geek Squad Total Protection plan. $389.99 has been charged to your card and will appear on your statement within 24 hours.
+
+Invoice: GS-77812
+Plan: 3 Year Total Protection
+Amount: $389.99
+
+If you did not authorize this charge, call our cancellation department immediately at +1 (808) 555-0147 to request a refund.
+=== phish | job-scam | remote-job
+From: Hiring Manager <recruitment.hr.desk@outlook.com>
+To: student@example.org
+Subject: Part-time remote job offer - $850 weekly, no experience required
+
+Hello,
+
+Your resume was selected for a part time personal assistant position. You will earn $850 weekly working 2 hours a day from home. No interview is needed.
+
+We will send you a check to purchase office supplies, you deposit it and send the remaining balance to our vendor. To get started reply with your full name, address, mobile number and bank name.
+
+Regards,
+Dr. Mark Williams
+=== phish | extortion | sextortion-bitcoin
+From: Anonymous <x9k2@protonmail-secure.xyz>
+To: victim@example.org
+Subject: I know your password - read carefully
+
+I am aware that hunter2 is one of your passwords. I installed malware on a website you visited and recorded you through your webcam. I have also collected all your contacts.
+
+You have 48 hours to send $1,400 in Bitcoin to the address below or I will send the video to all your contacts.
+
+BTC address: bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh
+
+Do not contact the police. The timer started when you opened this email.
+=== phish | quishing | mfa-qr-code
+From: IT Security <security@brightpath-logistics-it.com>
+To: all-staff@brightpath-logistics.com
+Subject: Multi-factor authentication expires today - re-enroll required
+
+Hello,
+
+Your multi-factor authentication (MFA) enrollment expires today. To keep access to email and Teams, scan the QR code in the attached image with your mobile phone camera and sign in to re-enroll your device.
+
+Staff who do not re-enroll before 5:00 PM will be locked out.
+
+IT Security Team
+=== phish | credential-harvest | shared-mailbox-quota
+From: Mail Administrator <admin@webmail-quota-service.click>
+To: info@example.org
+Subject: Mailbox storage 99% full - incoming mail will be rejected
+
+Your mailbox has exceeded its storage limit. Incoming messages will be returned to sender.
+
+Click below to upgrade your quota for free and avoid loss of important emails:
+
+https://tinyurl.com/mbx-upgrade-quota
+
+System Administrator
+=== phish | advance-fee | inheritance
+From: Barrister James Okoro <barr.james.okoro@lawyer-chambers.cc>
+To: undisclosed-recipients
+Subject: URGENT BUSINESS PROPOSAL - STRICTLY CONFIDENTIAL
+
+Dear Friend,
+
+I am Barrister James Okoro, personal attorney to my late client who died with his family in a car accident leaving behind the sum of USD $9.5 million in a security vault. Since his death I have been unable to locate any relatives.
+
+I am contacting you to stand as next of kin so the funds can be released to you. You will receive 40% of the total sum. Kindly reply with your full name, telephone number and bank account for the transfer.
+
+Yours faithfully,
+Barrister James Okoro
+=== phish | credential-harvest | amazon-order-fake
+From: Amazon.com <order-update@amazon-orders-help.shop>
+To: shopper@example.org
+Subject: Your order #112-8834921 cannot be shipped
+
+Hello,
+
+We were unable to verify the payment method for your recent order of an Apple MacBook Pro ($2,399.00). Your account has been placed on hold.
+
+Verify your payment method within 24 hours or the order and your account will be cancelled:
+
+https://amazon-orders-help.shop/ap/signin?openid.return=verify-billing
+
+Thanks for shopping with us.
+Amazon.com
+=== phish | credential-harvest | zoom-meeting-missed
+From: Zoom <no-reply@zoom-meetings-invite.live>
+To: director@brightpath-logistics.com
+Subject: You missed a scheduled meeting - recording available
+
+Hi,
+
+You missed a Zoom meeting hosted by the Managing Director. The recording will be deleted in 24 hours.
+
+View recording: http://zoom-meetings-invite.live/rec/play/login@brightpath-logistics.com
+
+Sign in with your company email account to continue.
+=== phish | bec | payroll-diversion
+From: Sarah Mitchell <sarah.mitchell.personal2291@yahoo.com>
+To: payroll@brightpath-logistics.com
+Subject: Change of bank account for salary
+
+Hi,
+
+I recently changed banks and I need my direct deposit updated before the next pay date. Can you update it today? What details do you need from me? I'm travelling so I can't call or come by the office, please just handle this over email.
+
+Thanks,
+Sarah Mitchell
+Head of Sales
+=== legit | work | meeting-request
+From: Lochana D. <lochana.d@students.university.edu>
+To: prof.silva@university.edu
+Subject: Request for a Short Meeting
+Authentication-Results: mx.university.edu; spf=pass; dkim=pass; dmarc=pass
+
+Dear Sir,
+
+I hope you are doing well. I am writing to kindly request a short meeting to discuss an academic matter related to my final year project. I am available any afternoon this week.
+
+Thank you very much for your time and support.
+
+Regards,
+Lochana D.
+=== legit | transactional | github-password-reset
+From: GitHub <noreply@github.com>
+To: dev@example.org
+Subject: [GitHub] Please reset your password
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=github.com; dkim=pass header.d=github.com; dmarc=pass
+
+We heard that you lost your GitHub password. Sorry about that!
+
+But don't worry! You can use the following link to reset your password:
+
+https://github.com/password_reset/4f8a2c19d0e7b3
+
+If you don't use this link within 3 hours, it will expire. To get a new password reset link, visit https://github.com/password_reset
+
+Thanks,
+The GitHub Team
+=== legit | cloud-share | google-docs-share
+From: "Kasun Jayasuriya (via Google Docs)" <drive-shares-dm-noreply@google.com>
+Reply-To: Kasun Jayasuriya <kasun.j@brightpath-logistics.com>
+To: maria@brightpath-logistics.com
+Subject: Document shared with you: "Q3 Roadmap draft"
+Authentication-Results: mx.brightpath-logistics.com; spf=pass smtp.mailfrom=google.com; dkim=pass header.d=google.com; dmarc=pass
+
+Kasun Jayasuriya shared a document
+
+Kasun Jayasuriya (kasun.j@brightpath-logistics.com) has invited you to edit the following document:
+
+Q3 Roadmap draft
+https://docs.google.com/document/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789/edit?usp=sharing
+
+Hi Maria, can you add the logistics milestones before Thursday's planning call? Thanks!
+=== legit | transactional | amazon-order-shipped
+From: "Amazon.com" <shipment-tracking@amazon.com>
+To: shopper@example.org
+Subject: Your Amazon.com order of "Logitech MX Master 3S" has shipped
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=amazon.com; dkim=pass header.d=amazon.com; dmarc=pass
+
+Hello,
+
+Your package is on the way. Arriving Thursday.
+
+Order # 113-4429187-9921830
+Logitech MX Master 3S Wireless Mouse - Qty 1
+
+Track your package: https://www.amazon.com/gp/your-account/order-details?orderID=113-4429187-9921830
+
+We hope to see you again soon.
+Amazon.com
+=== legit | marketing | sale-last-chance
+From: Uniqlo <news@mail.uniqlo.com>
+To: shopper@example.org
+Subject: LAST CHANCE: Up to 50% off ends tonight!
+List-Unsubscribe: <https://mail.uniqlo.com/unsubscribe?u=8821>
+Authentication-Results: mx.example.org; spf=pass; dkim=pass header.d=mail.uniqlo.com; dmarc=pass
+
+Hurry - the End of Season Sale ends at midnight!
+
+Up to 50% off outerwear, knitwear and HEATTECH. Limited stock available, while supplies last.
+
+Shop the sale: https://www.uniqlo.com/us/en/sale
+
+Free shipping on orders over $99.
+
+You are receiving this email because you subscribed to UNIQLO news. Unsubscribe: https://mail.uniqlo.com/unsubscribe?u=8821
+=== legit | notification | github-pr-review
+From: Priya Nair <notifications@github.com>
+Reply-To: acme/payments-api <reply+AAB3X@reply.github.com>
+To: acme/payments-api <payments-api@noreply.github.com>
+Subject: Re: [acme/payments-api] Fix retry backoff in webhook sender (PR #482)
+Authentication-Results: mx.example.org; spf=pass; dkim=pass header.d=github.com; dmarc=pass
+
+@priyanair requested changes on this pull request.
+
+Looks good overall, but the jitter calculation in `backoff.go` can overflow for attempt > 30. Can you clamp it and add a test?
+
+—
+Reply to this email directly, view it on GitHub https://github.com/acme/payments-api/pull/482#pullrequestreview-2291, or unsubscribe.
+You are receiving this because you authored the thread.
+=== legit | security-notice | google-new-signin
+From: Google <no-reply@accounts.google.com>
+To: user@gmail.com
+Subject: Security alert
+Authentication-Results: mx.google.com; spf=pass smtp.mailfrom=accounts.google.com; dkim=pass header.d=accounts.google.com; dmarc=pass
+
+A new sign-in on Windows
+
+user@gmail.com
+
+We noticed a new sign-in to your Google Account on a Windows device. If this was you, you don't need to do anything. If not, we'll help you secure your account.
+
+Check activity: https://accounts.google.com/AccountChooser?continue=https://myaccount.google.com/alert/nt/1730000000
+
+You can also see security activity at https://myaccount.google.com/notifications
+=== legit | transactional | otp-code
+From: Microsoft account team <account-security-noreply@accountprotection.microsoft.com>
+To: user@outlook.com
+Subject: Microsoft account security code
+Authentication-Results: mx.outlook.com; spf=pass; dkim=pass header.d=accountprotection.microsoft.com; dmarc=pass
+
+Microsoft account
+
+Security code
+
+Please use the following security code for the Microsoft account us**r@outlook.com.
+
+Security code: 4471902
+
+If you didn't request this code, you can safely ignore this email. Someone else might have typed your email address by mistake.
+
+Thanks,
+The Microsoft account team
+=== legit | work | invoice-from-known-vendor
+From: Tharindu Bandara <tharindu@cloudnine-hosting.lk>
+To: ap@brightpath-logistics.com
+Subject: Invoice INV-2026-1187 for October hosting
+Authentication-Results: mx.brightpath-logistics.com; spf=pass; dkim=pass header.d=cloudnine-hosting.lk; dmarc=pass
+
+Hi Angela,
+
+Please find attached invoice INV-2026-1187 for October hosting services (Rs. 84,500.00). Payment terms are 30 days as usual, to the same account as before.
+
+Let me know if you need a PO reference added.
+
+Best regards,
+Tharindu Bandara
+CloudNine Hosting (Pvt) Ltd
+=== legit | work | colleague-file-dropbox
+From: Sanjaya Wickramasinghe <sanjaya@brightpath-logistics.com>
+To: maria@brightpath-logistics.com
+Subject: Warehouse photos from Tuesday's site visit
+Authentication-Results: mx.brightpath-logistics.com; spf=pass; dkim=pass; dmarc=pass
+
+Hi Maria,
+
+The photos from Tuesday were too big to attach so I put them in Dropbox:
+
+https://www.dropbox.com/scl/fo/a8s7d6f5g4h3/site-visit-photos?rlkey=p0o9i8u7&dl=0
+
+The loading bay shots are the ones we need for the insurance report. No rush, end of next week is fine.
+
+Cheers,
+Sanjaya
+=== legit | transactional | bank-statement-ready
+From: Commercial Bank <estatements@combank.lk>
+To: customer@example.org
+Subject: Your e-Statement for October 2026 is ready
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=combank.lk; dkim=pass header.d=combank.lk; dmarc=pass
+
+Dear Customer,
+
+Your e-Statement for account ending 4471 for the period 01 October 2026 to 31 October 2026 is now available.
+
+For your security we do not include links to sign in. Please log in to online banking by typing the bank's address in your browser or by using the mobile app to view your statement.
+
+Commercial Bank will never ask you for your PIN, password or OTP by email.
+
+Thank you for banking with us.
+=== legit | transactional | paypal-receipt
+From: "service@paypal.com" <service@paypal.com>
+To: buyer@example.org
+Subject: Receipt for your payment to Spotify AB
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=paypal.com; dkim=pass header.d=paypal.com; dmarc=pass
+
+Hello Nimal Perera,
+
+You sent a payment of $10.99 USD to Spotify AB.
+
+Transaction ID: 8XK29471LP0338214
+Transaction date: Nov 2, 2026
+
+It may take a few minutes for this transaction to appear in your account.
+
+View transaction details: https://www.paypal.com/myaccount/transactions/details/8XK29471LP0338214
+
+Help & Contact: https://www.paypal.com/help
+=== legit | notification | calendar-invite
+From: Google Calendar <calendar-notification@google.com>
+Reply-To: Dinesh Rajapaksa <dinesh@brightpath-logistics.com>
+To: maria@brightpath-logistics.com
+Subject: Invitation: Sprint planning @ Mon Nov 16, 2026 10am - 11am (IST)
+Authentication-Results: mx.brightpath-logistics.com; spf=pass; dkim=pass header.d=google.com; dmarc=pass
+
+You have been invited to the following event.
+
+Sprint planning
+When: Mon Nov 16, 2026 10am – 11am India Standard Time
+Joining info: https://meet.google.com/abc-defg-hij
+Who: dinesh@brightpath-logistics.com - organizer, maria@brightpath-logistics.com
+
+Reply for maria@brightpath-logistics.com: Yes - Maybe - No
+https://calendar.google.com/calendar/event?action=RESPOND&eid=NTk4a2
+
+Invitation from Google Calendar: https://calendar.google.com/calendar/
+=== legit | newsletter | tech-newsletter
+From: The Pragmatic Engineer <pragmaticengineer@substack.com>
+To: reader@example.org
+Subject: The Pulse #118: What happened with the big cloud outage?
+List-Unsubscribe: <https://substack.com/unsubscribe/8821>
+Authentication-Results: mx.example.org; spf=pass; dkim=pass header.d=substack.com; dmarc=pass
+
+Hi, this is Gergely with the weekly issue of The Pulse.
+
+Today, we cover:
+1. Industry pulse. A postmortem of last week's multi-region outage, and what it says about dependency management.
+2. Hiring trends. Why senior backend roles are bouncing back.
+3. A reader question about on-call compensation.
+
+Read the full issue: https://newsletter.pragmaticengineer.com/p/the-pulse-118
+
+You're on the free list for The Pragmatic Engineer. Unsubscribe: https://substack.com/unsubscribe/8821
+=== legit | transactional | dhl-real-tracking
+From: DHL Express <noreply@dhl.com>
+To: nimal@example.org
+Subject: DHL On Demand Delivery - shipment 4471982210 is scheduled for delivery
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=dhl.com; dkim=pass header.d=dhl.com; dmarc=pass
+
+Dear Nimal Perera,
+
+Your DHL Express shipment 4471982210 from SHENZHEN is scheduled for delivery tomorrow by end of day.
+
+Track your shipment or change delivery options: https://www.dhl.com/en/express/tracking.html?AWB=4471982210
+
+No payment is required for this shipment.
+
+Thank you for using DHL Express.
+=== legit | work | it-maintenance-notice
+From: IT Service Desk <servicedesk@brightpath-logistics.com>
+To: all-staff@brightpath-logistics.com
+Subject: Planned maintenance: email unavailable Saturday 02:00-04:00
+Authentication-Results: mx.brightpath-logistics.com; spf=pass; dkim=pass; dmarc=pass
+
+Hi all,
+
+We will be applying security updates to the mail servers this Saturday between 02:00 and 04:00. Email and calendar will be unavailable during that window. No action is required from you.
+
+If you have questions, raise a ticket on the intranet or call extension 2200.
+
+Thanks,
+IT Service Desk
+=== legit | personal | friend-trip
+From: Amaya <amaya.fernando94@gmail.com>
+To: nimal.perera@gmail.com
+Subject: Ella trip next weekend??
+Authentication-Results: mx.google.com; spf=pass; dkim=pass header.d=gmail.com; dmarc=pass
+
+Hey!
+
+Are you still up for Ella next weekend? Ruwan found a place near Nine Arches for 12k a night, sleeps five. If we split it it's super cheap. Train tickets sell out fast so I need to book by Wednesday - can you send me your share (about 4,000) whenever you get a chance? Bank transfer or cash on the day, either works.
+
+Also bring the good camera this time lol
+
+Amaya
+=== legit | transactional | job-application-received
+From: Careers at WSO2 <no-reply@greenhouse.io>
+To: applicant@example.org
+Subject: Thank you for applying to WSO2
+Authentication-Results: mx.example.org; spf=pass; dkim=pass header.d=greenhouse.io; dmarc=pass
+
+Hi Lochana,
+
+Thanks for applying to the Software Engineering Intern position at WSO2. We've received your application and our team is reviewing it. If your background matches what we're looking for, a recruiter will contact you about next steps.
+
+In the meantime you can learn more about life at WSO2 on our careers page: https://wso2.com/careers/
+
+Best,
+WSO2 Talent Team
+=== legit | notification | linkedin-real
+From: LinkedIn <messages-noreply@linkedin.com>
+To: user@example.org
+Subject: Ishara Gunasekara accepted your invitation
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=bounce.linkedin.com; dkim=pass header.d=linkedin.com; dmarc=pass
+
+Ishara Gunasekara accepted your invitation. Explore their network.
+
+Ishara Gunasekara
+Senior QA Engineer at Sysco LABS
+
+View profile: https://www.linkedin.com/comm/in/ishara-gunasekara
+
+This email was intended for Lochana D. Learn why we included this: https://www.linkedin.com/help/linkedin/answer/4788
+Unsubscribe: https://www.linkedin.com/comm/psettings/email-unsubscribe
+=== legit | transactional | subscription-renewal-real
+From: Spotify <no-reply@spotify.com>
+To: listener@example.org
+Subject: Your Spotify Premium receipt
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=spotify.com; dkim=pass header.d=spotify.com; dmarc=pass
+
+Thanks for your payment
+
+Premium Individual
+Billing period: Nov 2, 2026 - Dec 2, 2026
+Total: $10.99
+Payment method: PayPal
+
+Your subscription renews automatically each month. You can manage or cancel your plan anytime from your account page: https://www.spotify.com/account/
+
+Spotify AB, Regeringsgatan 19, 111 53 Stockholm, Sweden
+=== legit | work | hr-policy-update
+From: People Team <people@brightpath-logistics.com>
+To: all-staff@brightpath-logistics.com
+Subject: Updated leave policy - effective 1 December
+Authentication-Results: mx.brightpath-logistics.com; spf=pass; dkim=pass; dmarc=pass
+
+Hi everyone,
+
+We've updated the annual leave policy following feedback from the last staff survey. The main changes are that you can now carry over up to five unused days, and half-day leave can be booked directly in the HR system without manager pre-approval.
+
+The full policy is on the intranet under People > Policies. Please read it when you get a chance and bring any questions to your next one-to-one.
+
+Thanks,
+People Team
+=== legit | security-notice | password-changed-confirmation
+From: Dropbox <no-reply@dropbox.com>
+To: user@example.org
+Subject: Your Dropbox password was changed
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=dropbox.com; dkim=pass header.d=dropbox.com; dmarc=pass
+
+Hi Nimal,
+
+The password for your Dropbox account was recently changed. If you made this change, you don't need to do anything else.
+
+If you didn't change your password, your account may have been compromised. Reset your password from the Dropbox website: https://www.dropbox.com/forgot
+
+Thanks,
+The Dropbox Team
+=== legit | education | university-exam-timetable
+From: Examinations Division <exams@university.edu>
+To: undergraduates@university.edu
+Subject: End-semester examination timetable published
+Authentication-Results: mx.university.edu; spf=pass; dkim=pass; dmarc=pass
+
+Dear Students,
+
+The timetable for the end-semester examinations in December has been published on the student portal. Please check your registered modules carefully and report any clashes to the Examinations Division before 20 November.
+
+Admission cards will be issued through your department offices from 25 November. You must bring your student ID and admission card to every paper.
+
+Examinations Division
+=== legit | transactional | stripe-payout
+From: Stripe <notifications@stripe.com>
+To: owner@smallshop.example
+Subject: Your payout of $1,284.50 is on its way
+Authentication-Results: mx.smallshop.example; spf=pass smtp.mailfrom=stripe.com; dkim=pass header.d=stripe.com; dmarc=pass
+
+Hi,
+
+A payout of $1,284.50 USD was sent to your bank account ending in 6621 and should arrive by Nov 13, 2026.
+
+View payout: https://dashboard.stripe.com/payouts/po_1QF8a2LkdIwHu7ix
+
+If you have any questions, visit our support site at https://support.stripe.com/
+
+— The Stripe team

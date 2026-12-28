@@ -1,0 +1,15 @@
+# Everything needed to run the engine (python api.py). No PyTorch: models are served with ONNX Runtime.
+fastapi
+uvicorn
+onnxruntime>=1.20
+tokenizers>=0.21
+numpy
+scikit-learn>=1.7,<1.8      # the URL model is a pickled scikit-learn estimator: keep the minor version
+joblib
+httpx
+beautifulsoup4
+tldextract
+pillow
+zxing-cpp>=3.0              # QR codes in images
+pypdf                       # text and link targets in PDFs
+olefile                     # Outlook .msg files

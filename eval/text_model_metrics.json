@@ -1,0 +1,142 @@
+{
+  "base_model": "distilroberta-base",
+  "max_len": 320,
+  "history": [
+    {
+      "epoch": 1,
+      "val": {
+        "set": "val",
+        "n": 3945,
+        "accuracy": 0.9926,
+        "phish_recall": 0.994,
+        "false_positive_rate": 0.0087,
+        "auc": 0.9994
+      },
+      "challenge": {
+        "set": "challenge(text only)",
+        "n": 48,
+        "accuracy": 1.0,
+        "phish_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "auc": 1.0
+      }
+    },
+    {
+      "epoch": 2,
+      "val": {
+        "set": "val",
+        "n": 3945,
+        "accuracy": 0.9921,
+        "phish_recall": 0.9874,
+        "false_positive_rate": 0.0031,
+        "auc": 0.9998
+      },
+      "challenge": {
+        "set": "challenge(text only)",
+        "n": 48,
+        "accuracy": 0.9792,
+        "phish_recall": 0.9583,
+        "false_positive_rate": 0.0,
+        "auc": 1.0
+      }
+    }
+  ],
+  "results": [
+    {
+      "set": "val",
+      "n": 3945,
+      "accuracy": 0.9921,
+      "phish_recall": 0.9874,
+      "false_positive_rate": 0.0031,
+      "auc": 0.9998
+    },
+    {
+      "set": "test",
+      "n": 8088,
+      "accuracy": 0.9936,
+      "phish_recall": 0.9893,
+      "false_positive_rate": 0.0022,
+      "auc": 0.9997
+    },
+    {
+      "set": "test/ceas08",
+      "n": 2424,
+      "accuracy": 0.9963,
+      "phish_recall": 0.9959,
+      "false_positive_rate": 0.0033,
+      "auc": 0.9999
+    },
+    {
+      "set": "test/llm_gpt",
+      "n": 346,
+      "accuracy": 0.9971,
+      "phish_recall": 0.9959,
+      "false_positive_rate": 0.0,
+      "auc": 1.0
+    },
+    {
+      "set": "test/nazario",
+      "n": 170,
+      "accuracy": 0.9882,
+      "phish_recall": 0.9818,
+      "false_positive_rate": 0.0,
+      "auc": 1.0
+    },
+    {
+      "set": "test/nigerian",
+      "n": 390,
+      "accuracy": 0.9897,
+      "phish_recall": 0.991,
+      "false_positive_rate": 0.0172,
+      "auc": 0.9982
+    },
+    {
+      "set": "test/spamassassin",
+      "n": 563,
+      "accuracy": 0.9769,
+      "phish_recall": 0.9302,
+      "false_positive_rate": 0.0026,
+      "auc": 0.9964
+    },
+    {
+      "set": "test/synthetic",
+      "n": 1748,
+      "accuracy": 1.0,
+      "phish_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "auc": 1.0
+    },
+    {
+      "set": "test/trec07",
+      "n": 2447,
+      "accuracy": 0.9906,
+      "phish_recall": 0.9838,
+      "false_positive_rate": 0.0025,
+      "auc": 0.9999
+    },
+    {
+      "set": "ood/darkknight",
+      "n": 200,
+      "accuracy": 0.92,
+      "phish_recall": 0.87,
+      "false_positive_rate": 0.03,
+      "auc": 0.9911
+    },
+    {
+      "set": "ood/nazario",
+      "n": 267,
+      "accuracy": 0.8801,
+      "phish_recall": 0.8801,
+      "false_positive_rate": null,
+      "auc": null
+    },
+    {
+      "set": "challenge(text only)",
+      "n": 48,
+      "accuracy": 0.9792,
+      "phish_recall": 0.9583,
+      "false_positive_rate": 0.0,
+      "auc": 1.0
+    }
+  ]
+}

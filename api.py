@@ -1,112 +1,97 @@
-import torch
-import torch.nn as nn
-import pickle
-from fastapi import FastAPI
-from pydantic import BaseModel
+"""Phish-Hawk AI service.
+
+    POST /analyze   {"content": "<raw email / headers + body / body>", "online": true}
+    POST /analyze/file?filename=mail.eml   (request body = the file: .eml, .msg, .pdf or .txt)
+    GET  /health
+    POST /predict   {"text": "..."}      (legacy shape used by Phish-Hawk V2 clients)
+
+Run: python api.py     -> http://127.0.0.1:5000  (docs at /docs)
+"""
+from __future__ import annotations
+
+import os
+from contextlib import asynccontextmanager
+
 import uvicorn
-import re
-try:
-    from nltk.corpus import stopwords
-except ImportError:
-    import nltk
-    nltk.download('stopwords')
-    from nltk.corpus import stopwords
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
+from pydantic import BaseModel, Field
 
-# ===================================================================
-# 1. SETUP & PREPROCESSING FUNCTION (THE UPGRADE)
-# ===================================================================
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-MAX_SEQUENCE_LENGTH = 150
-stop_words = set(stopwords.words('english'))
+from phishhawk import __version__
+from phishhawk.engine import Engine
+from phishhawk.files import UnreadableFile, to_raw
 
-def preprocess_text(text):
-    text = text.lower()
-    text = re.sub(r'[^\w\s]', '', text) # Remove punctuation
-    words = text.split()
-    words = [word for word in words if word not in stop_words]
-    return " ".join(words)
+MAX_CHARS = 15_000_000        # a raw .eml carries its attachments as base64 text
+MAX_FILE_BYTES = 10_000_000
+ONLINE_DEFAULT = os.environ.get("PHISHHAWK_ONLINE", "1") != "0"
+state: dict[str, Engine] = {}
 
-# ===================================================================
-# 2. LOAD THE NEW V2 ARTIFACTS
-# ===================================================================
-print("🔄 Loading V2 Model and Vocabulary...")
 
-# Load V2 Vocabulary
-with open('vocab.pkl', 'rb') as f:
-    vocab = pickle.load(f)
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    print("Loading Phish-Hawk models...")
+    state["engine"] = Engine()
+    engine = state["engine"]
+    print(f"Ready. text_model={engine.text_model is not None} url_model={engine.url_model is not None} {engine.load_errors or ''}")
+    yield
 
-# Define the Model Architecture (must match training)
-class SpamLSTM(nn.Module):
-    def __init__(self, vocab_size, embed_dim, hidden_dim, output_dim, n_layers):
-        super(SpamLSTM, self).__init__()
-        self.embedding = nn.Embedding(vocab_size, embed_dim, padding_idx=0)
-        self.lstm = nn.LSTM(embed_dim, hidden_dim, num_layers=n_layers, 
-                            bidirectional=True, batch_first=True)
-        self.dropout = nn.Dropout(0.3)
-        self.fc = nn.Linear(hidden_dim * 2, output_dim)
-        self.sigmoid = nn.Sigmoid()
-        
-    def forward(self, x):
-        embedded = self.embedding(x)
-        lstm_out, (hidden, cell) = self.lstm(embedded)
-        hidden = torch.cat((hidden[-2,:,:], hidden[-1,:,:]), dim=1)
-        dense_outputs = self.dropout(hidden)
-        outputs = self.fc(dense_outputs)
-        return self.sigmoid(outputs)
 
-# Initialize and Load Weights
-VOCAB_SIZE = len(vocab)
-EMBED_DIM = 100
-HIDDEN_DIM = 256
-OUTPUT_DIM = 1
-N_LAYERS = 2
-model = SpamLSTM(VOCAB_SIZE, EMBED_DIM, HIDDEN_DIM, OUTPUT_DIM, N_LAYERS)
-model.load_state_dict(torch.load('phish_hawk_model.pth', map_location=device))
-model.to(device)
-model.eval()
+app = FastAPI(title="Phish-Hawk AI", version=__version__, lifespan=lifespan)
 
-print("✅ Phish-Hawk AI Brain V2 is online and ready!")
 
-# ===================================================================
-# 3. API LOGIC
-# ===================================================================
-app = FastAPI()
+class AnalyzeRequest(BaseModel):
+    content: str = Field(..., max_length=MAX_CHARS, description="Raw email source, or pasted headers + body, or just the body")
+    online: bool | None = Field(None, description="Run third-party reputation checks (defaults to PHISHHAWK_ONLINE)")
 
-class EmailRequest(BaseModel):
-    text: str
 
-def text_to_sequence(text, vocab, max_len):
-    words = text.split() # Text is already cleaned
-    seq = [vocab.get(word, 1) for word in words]
-    if len(seq) > max_len:
-        seq = seq[:max_len]
-    else:
-        seq = seq + [0] * (max_len - len(seq))
-    return seq
+class LegacyRequest(BaseModel):
+    text: str = Field(..., max_length=MAX_CHARS)
+
+
+# Plain `def` endpoints: FastAPI runs them in a worker thread, so model inference and the
+# reputation lookups never block the event loop.
+@app.post("/analyze")
+def analyze(req: AnalyzeRequest):
+    online = ONLINE_DEFAULT if req.online is None else req.online
+    return state["engine"].analyze(req.content, online=online)
+
+
+@app.post("/analyze/file")
+async def analyze_file(request: Request, filename: str = "", online: bool | None = None):
+    data = bytearray()
+    async for chunk in request.stream():
+        data += chunk
+        if len(data) > MAX_FILE_BYTES:
+            raise HTTPException(413, "That file is too large to be an email (limit 10 MB).")
+    if not data:
+        raise HTTPException(400, "The file is empty.")
+
+    def work():
+        raw, kind = to_raw(filename, bytes(data))
+        return {**state["engine"].analyze(raw, online=ONLINE_DEFAULT if online is None else online), "input_type": kind}
+    try:
+        return await run_in_threadpool(work)
+    except UnreadableFile as exc:
+        raise HTTPException(400, str(exc)) from exc
+
 
 @app.post("/predict")
-def predict_spam(email: EmailRequest):
-    # 1. Preprocess the incoming text (THE CRITICAL FIX)
-    cleaned_text = preprocess_text(email.text)
-    
-    # 2. Vectorize
-    sequence = text_to_sequence(cleaned_text, vocab, MAX_SEQUENCE_LENGTH)
-    tensor_input = torch.tensor([sequence]).long().to(device)
-    
-    # 3. Predict
-    with torch.no_grad():
-        output = model(tensor_input).item()
-        
-    # 4. Format Response
-    percentage = output * 100
-    label = "SPAM" if output > 0.5 else "HAM"
-    
-    return {
-        "label": label,
-        "confidence_score": output,
-        "confidence_percentage": f"{percentage:.2f}%",
-        "is_spam": output > 0.5
-    }
+def predict(req: LegacyRequest):
+    result = state["engine"].analyze(req.text, online=False)
+    p = result["probability"]
+    return {"label": "SPAM" if result["verdict"] == "phishing" else "HAM", "confidence_score": p,
+            "confidence_percentage": f"{p * 100:.2f}%", "is_spam": result["verdict"] == "phishing"}
+
+
+@app.get("/health")
+def health():
+    engine = state.get("engine")
+    return {"status": "ok" if engine else "starting", "version": __version__,
+            "text_model": bool(engine and engine.text_model), "url_model": bool(engine and engine.url_model),
+            "online_checks_default": ONLINE_DEFAULT,
+            "providers": {"google_safe_browsing": bool(os.environ.get("GOOGLE_SAFE_BROWSING_API_KEY")),
+                          "virustotal": bool(os.environ.get("VIRUSTOTAL_API_KEY"))}}
+
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=5000)
+    uvicorn.run(app, host=os.environ.get("PHISHHAWK_HOST", "127.0.0.1"), port=int(os.environ.get("PHISHHAWK_PORT", "5000")))

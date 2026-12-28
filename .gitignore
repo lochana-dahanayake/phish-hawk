@@ -4,3 +4,7 @@
 
 # graft's local graph cache: regenerable with `graft build`
 /graft/
+
+# Private notes for local Claude sessions
+/HANDOFF.md
+/CLAUDE.local.md

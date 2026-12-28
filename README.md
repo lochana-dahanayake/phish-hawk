@@ -1,17 +1,11 @@
 # Phish-Hawk
 
+[![tests](https://github.com/lochana-dahanayake/phish-hawk/actions/workflows/tests.yml/badge.svg)](https://github.com/lochana-dahanayake/phish-hawk/actions/workflows/tests.yml)
+
 Paste or upload a suspicious email and see whether it is phishing, with the exact words, links and
 sender details that give it away highlighted in the message itself.
 
 ![A phishing email marked up by Phish-Hawk](docs/report.png)
-
-This repository is the web app. The detection runs in its companion service,
-**[Phish-Hawk AI](https://github.com/lochana-dahanayake/phish-hawk-AI)**, which must be running too.
-
-```
-Browser ──> Spring Boot (this repo, :8080) ──> Phish-Hawk AI (Python, :5000)
-            page, uploads, limits, errors        parsing, AI model, rules, attachments, lookups
-```
 
 ## What it does
 
@@ -22,36 +16,43 @@ Browser ──> Spring Boot (this repo, :8080) ──> Phish-Hawk AI (Python, :5
 - **Reads `.eml`, Outlook `.msg`, `.pdf` and `.txt`**, or pasted text.
 - **Says what to do next**, including when you have already clicked.
 
+## How it fits together
+
+```
+Browser ──> web/  Java, Spring Boot (:8080) ──> engine/  Python, FastAPI (:5000)
+            page, uploads, limits, errors        AI model, rules, links, attachments, lookups
+```
+
+| Folder | What it is |
+|---|---|
+| [`engine/`](engine/README.md) | The detection: a fine-tuned language model combined with sender, link and attachment checks. Its README covers how it decides, **measured accuracy**, training and known limits. |
+| [`web/`](web/README.md) | The web app and its API. |
+
+They are separate programs because the detection needs Python's machine-learning libraries, and live in one repository
+because neither is useful without the other.
+
 ## Run it
 
-You need Java 17 or newer, and [Phish-Hawk AI](https://github.com/lochana-dahanayake/phish-hawk-AI) set up in a
-folder next to this one named `Phish-Hawk-AI`.
+You need Java 17 or newer and Python 3.11 or newer.
+
+**Once**, to set up the engine:
+
+```
+cd engine
+python -m venv .venv
+.venv\Scripts\activate             # macOS / Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python download_models.py          # trained models, 93 MB, checksum-verified
+```
+
+**Every time**, from the main folder:
 
 ```powershell
 .\run.ps1                 # starts both; open http://localhost:8080
 .\run.ps1 -Port 8090      # if 8080 is taken
 ```
 
-On macOS or Linux, start each part yourself: `python api.py` in the engine's folder, then `./mvnw spring-boot:run` here.
-
-## Settings
-
-| Property or environment variable | Default | Meaning |
-|---|---|---|
-| `PHISHHAWK_AI_URL` | `http://127.0.0.1:5000` | Where the engine listens |
-| `phishhawk.ai.read-timeout` | `30s` | How long to wait for an analysis |
-| `spring.servlet.multipart.max-file-size` | `10MB` | Largest upload accepted |
-
-## API
-
-| Method | Path | Body |
-|---|---|---|
-| `POST` | `/api/v1/analyze/email-content?online=true` | `text/plain`: email source or message text |
-| `POST` | `/api/v1/analyze/email?online=true` | multipart, field `emailFile` |
-| `GET`  | `/api/v1/status` | none; reports engine health |
-
-`online=false` skips outside lookups (domain age, DNS, phishing lists). Errors come back as `{"error": "..."}` with
-400 (unreadable input), 413 (too large) or 503 (engine not running).
+On macOS or Linux, start each part yourself: `python api.py` in `engine/`, then `./mvnw spring-boot:run` in `web/`.
 
 ## Privacy and safety
 
@@ -61,16 +62,9 @@ On macOS or Linux, start each part yourself: `python api.py` in the engine's fol
   clicked, and a strict Content-Security-Policy blocks scripts and requests to other sites.
 - A verdict is an estimate, not a guarantee.
 
-## Tests
-
-```
-./mvnw test
-```
-
 ## History
 
-[Version 1](https://github.com/lochana-dahanayake/Phish-Hawk) compared emails with a list of keywords. It flagged too much
+[Version 1](https://github.com/lochana-dahanayake/phish-hawk-v1) compared emails with a list of keywords. It flagged too much
 normal mail, which is why this version judges wording with a trained model and checks senders and links separately.
-
-The typeface is [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) (SIL Open Font License), chosen because
-its `1`, `l` and `I` cannot be confused, which is exactly the trick look-alike domains rely on.
+Until version 3.1 the engine lived in its own repository,
+[phish-hawk-AI](https://github.com/lochana-dahanayake/phish-hawk-AI); its history was merged into this one.

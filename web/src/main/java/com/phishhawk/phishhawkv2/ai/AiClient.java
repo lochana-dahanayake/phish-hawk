@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 /**
- * Talks to the Python analysis engine (Phish-Hawk-AI). All detection logic lives there so that the
+ * Talks to the Python analysis engine (engine/). All detection logic lives there so that the
  * code that scores an email in production is the same code that was evaluated.
  */
 @Component

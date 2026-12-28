@@ -3,7 +3,7 @@
     POST /analyze   {"content": "<raw email / headers + body / body>", "online": true}
     POST /analyze/file?filename=mail.eml   (request body = the file: .eml, .msg, .pdf or .txt)
     GET  /health
-    POST /predict   {"text": "..."}      (legacy shape used by Phish-Hawk V2 clients)
+    POST /predict   {"text": "..."}      (legacy shape from version 2)
 
 Run: python api.py     -> http://127.0.0.1:5000  (docs at /docs)
 """

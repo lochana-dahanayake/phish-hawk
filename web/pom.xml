@@ -9,9 +9,9 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.phishhawk</groupId>
-    <artifactId>phish-hawk-v2</artifactId>
+    <artifactId>phish-hawk-web</artifactId>
     <version>3.1.0</version>
-    <name>phish-hawk-v2</name>
+    <name>phish-hawk-web</name>
     <description>Phishing email analysis tool with AI integration.</description>
     <properties>
         <java.version>17</java.version>

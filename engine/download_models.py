@@ -14,7 +14,7 @@ from pathlib import Path
 
 import httpx
 
-RELEASE = "https://github.com/lochana-dahanayake/phish-hawk-AI/releases/download/v3.1.0"
+RELEASE = "https://github.com/lochana-dahanayake/phish-hawk/releases/download/v3.1.0"
 FILES = {   # release asset -> (where it goes, sha256)
     "model.onnx": ("text_onnx/model.onnx", "cb90d8fc70625a7ca5c7fb71e6137990d501a242d6cbcc2e725770c803e6863a"),
     "tokenizer.json": ("text_onnx/tokenizer.json", "f8da17d35e2c125bfe3e790a148095d18c60056a78557267702ae04ebf8bd3c4"),

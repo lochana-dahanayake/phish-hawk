@@ -1,6 +1,6 @@
-# Phish-Hawk AI
+# Phish-Hawk engine
 
-The detection engine behind [Phish-Hawk](https://github.com/lochana-dahanayake/phish-hawk-v2). Give it an email and it returns
+The detection behind [Phish-Hawk](../README.md). Give it an email and it returns
 a verdict, a 0–100 risk score, and the evidence for it, including where in the message each suspicious phrase is.
 
 ```

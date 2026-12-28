@@ -108,6 +108,7 @@ python train/export_onnx.py --src models/text_v3              # small 8-bit mode
 python -m pytest tests             # fast tests, no models needed
 python eval/evaluate.py            # held-out rows
 python eval/external.py            # datasets it never trained on
+python eval/inbox.py <folder>      # your own saved emails: lists the false alarms, stays on this computer
 ```
 
 ### Settings (environment variables)

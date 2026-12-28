@@ -2,41 +2,86 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phish-Hawk Analysis Tool</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phish-Hawk: check a suspicious email</title>
+    <meta name="description" content="Paste or upload an email and see whether it is phishing, with the exact words, links and sender details that give it away.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script src="samples.js" type="module"></script>
+    <script src="script.js" type="module"></script>
 </head>
 <body>
-<div class="container">
-    <header>
-        <h1>Phish-Hawk 🦅</h1>
-        <p>Analyze email files, pasted content, or suspicious links.</p>
-    </header>
+<a class="skip" href="#main">Skip to content</a>
 
-    <div class="tab-container">
-        <button class="tab-button active" data-tab="file">Upload File</button>
-        <button class="tab-button" data-tab="paste">Paste Email Source</button>
-    </div>
+<header class="masthead">
+    <a class="wordmark" href="/">
+        <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M1 5c9-6 21-6 30 1l8 4-7 2c-1 7-6 13-14 15 3-4 4-7 3-10C14 19 6 14 1 5Z"/><circle cx="29" cy="8.6" r="1.7"/></svg>
+        Phish-Hawk
+    </a>
+    <p id="engine-status" class="engine" role="status">Connecting to the engine</p>
+</header>
 
-    <main>
-        <!-- File Upload Form -->
-        <form id="file-form" class="tab-content active">
-            <input type="file" id="email-file-input" required>
-            <button type="submit">Analyze File</button>
+<main id="main" tabindex="-1">
+    <section id="compose" class="compose" aria-labelledby="compose-title">
+        <h1 id="compose-title">Got an email you don’t trust?</h1>
+        <p class="lede">Paste it here or drop the file on this page. You’ll see what gives it away: the wording, the real sender, and where each link actually goes.</p>
+
+        <form id="check-form" class="letter" novalidate>
+            <label for="email-content" class="visually-hidden">Email text or full source</label>
+            <textarea id="email-content" name="content" spellcheck="false" autocomplete="off" rows="11" aria-describedby="input-error"
+                      placeholder="Paste the email here"></textarea>
+            <div id="file-chip" class="file-chip" hidden>
+                <span id="file-name"></span>
+                <button type="button" id="file-clear">Remove file</button>
+            </div>
+            <p id="input-error" class="input-error" role="alert"></p>
+            <div class="letter-actions">
+                <button type="submit" id="submit" class="primary">Check this email</button>
+                <label class="file-button">Choose a file<input type="file" id="email-file" accept=".eml,.msg,.pdf,.txt,message/rfc822,application/vnd.ms-outlook,application/pdf,text/plain"></label>
+                <span class="hint">.eml, .msg, .pdf or .txt, up to 10 MB</span>
+            </div>
         </form>
 
-        <!-- Paste Text Form -->
-        <form id="paste-form" class="tab-content">
-            <textarea id="email-content-input" rows="10" placeholder="Paste the full email source here..."></textarea>
-            <button type="submit">Analyze Pasted Content</button>
-        </form>
-
-        <div id="results-container" class="hidden">
-            <h2>Analysis Report</h2>
-            <div id="report"></div>
+        <div class="below-letter">
+            <p class="samples">No email handy? Try
+                <button type="button" data-sample="phish">a fake PayPal notice</button>,
+                <button type="button" data-sample="payroll">a payroll scam</button> or
+                <button type="button" data-sample="legit">a real password reset</button>.
+            </p>
+            <label class="switch">
+                <input type="checkbox" id="online-checks" checked>
+                <span>Look up domains and links online<small>Checks domain age, DNS and phishing lists. Sends only the domains and links, never the message.</small></span>
+            </label>
+            <details class="howto">
+                <summary>Get a better answer: paste the full source</summary>
+                <p>The full source shows who really sent the email. Without it, only the wording and links can be checked.</p>
+                <dl>
+                    <dt>Gmail</dt><dd>Open the email, choose the three dots, then “Show original”, then “Copy to clipboard”.</dd>
+                    <dt>Outlook on the web</dt><dd>Open the email, choose the three dots, then “View”, then “View message source”.</dd>
+                    <dt>Outlook for Windows</dt><dd>Drag the email out of Outlook to your desktop, then drop that .msg file here.</dd>
+                    <dt>Apple Mail</dt><dd>Open the email, then “View”, “Message”, “Raw Source”.</dd>
+                </dl>
+            </details>
         </div>
-    </main>
-</div>
-<script src="script.js"></script>
+    </section>
+
+    <section id="report" class="report" aria-live="polite" hidden></section>
+
+    <section id="history" class="history" aria-labelledby="history-title" hidden>
+        <div class="history-head">
+            <h2 id="history-title">Checked in this tab</h2>
+            <button type="button" id="history-clear">Clear list</button>
+        </div>
+        <p class="hint">Kept only until you close this tab.</p>
+        <ul id="history-list"></ul>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>Phish-Hawk estimates risk and can be wrong. If money, passwords or personal details are involved, confirm with the sender some other way.</p>
+</footer>
+<div id="drop-veil" class="drop-veil" hidden><p>Drop the email to check it</p></div>
 </body>
 </html>

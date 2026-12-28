@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class DemophishHawkV2ApplicationTests {
+class PhishHawkV2ApplicationTests {
 
     @Test
     void contextLoads() {

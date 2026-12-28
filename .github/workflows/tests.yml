@@ -12,4 +12,5 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt pytest
-      - run: python -m pytest tests -q      # uses stub models, so no model files are needed
+      - run: python download_models.py      # so the real models are tested against the installed libraries
+      - run: python -m pytest tests -q

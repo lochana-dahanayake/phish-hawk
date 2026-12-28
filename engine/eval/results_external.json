@@ -56,18 +56,18 @@
   {
     "set": "tamarillo_val English*",
     "n": 93,
-    "accuracy": 0.9355,
+    "accuracy": 0.9247,
     "phish_caught": 0.9787,
     "phish_marked_phishing": 0.9787,
-    "legit_flagged": 0.1087,
-    "legit_marked_phishing": 0.0217
+    "legit_flagged": 0.1304,
+    "legit_marked_phishing": 0.0435
   },
   {
     "set": "tamarillo_val 9 other languages*",
     "n": 77,
     "accuracy": 0.8312,
     "phish_caught": 0.9211,
-    "phish_marked_phishing": 0.7632,
+    "phish_marked_phishing": 0.7368,
     "legit_flagged": 0.2564,
     "legit_marked_phishing": 0.0769
   }

@@ -9,6 +9,8 @@ JavaScript. To run everything, see the [main README](../README.md).
 |---|---|---|
 | `PHISHHAWK_AI_URL` | `http://127.0.0.1:5000` | Where the engine listens |
 | `phishhawk.ai.read-timeout` | `30s` | How long to wait for an analysis |
+| `phishhawk.max-parallel` | `4` | Emails checked at the same time (the container uses 1) |
+| `phishhawk.requests-per-minute` | `0` | Checks one visitor may start per minute, 0 for no limit (the container uses 10) |
 | `spring.servlet.multipart.max-file-size` | `10MB` | Largest upload accepted |
 
 ## API
@@ -20,7 +22,7 @@ JavaScript. To run everything, see the [main README](../README.md).
 | `GET`  | `/api/v1/status` | none; reports engine health |
 
 `online=false` skips outside lookups (domain age, DNS, phishing lists). Errors come back as `{"error": "..."}` with
-400 (unreadable input), 413 (too large) or 503 (engine not running).
+400 (unreadable input), 413 (too large), 429 (too many requests) or 503 (engine not running, or busy).
 
 ## Tests
 

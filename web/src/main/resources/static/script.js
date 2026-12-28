@@ -341,7 +341,7 @@ async function refreshStatus() {
     let state = 'down', text = 'Server not reachable';
     try {
         const status = await (await fetch('/api/v1/status')).json();
-        if (!status.engineOnline) text = 'Analysis engine is off. Start it with run.ps1';
+        if (!status.engineOnline) text = 'Analysis engine is not answering';
         else if (!status.engine.text_model) { state = 'partial'; text = 'Running without the AI model'; }
         else { state = 'up'; text = 'Ready'; }
     } catch { /* keep the default message */ }

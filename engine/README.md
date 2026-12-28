@@ -117,6 +117,7 @@ python eval/inbox.py <folder>      # your own saved emails: lists the false alar
 |---|---|---|
 | `PHISHHAWK_ONLINE` | `1` | Outside lookups on by default (a request can override with `"online": false`) |
 | `PHISHHAWK_THREADS` | up to 4 | CPU threads for the language model |
+| `PHISHHAWK_LOW_MEMORY` | `0` | `1` frees memory after each analysis, for small servers |
 | `GOOGLE_SAFE_BROWSING_API_KEY` | none | Enables Google Safe Browsing |
 | `VIRUSTOTAL_API_KEY` | none | Enables VirusTotal for the first 3 links |
 | `PHISHHAWK_HOST` / `PHISHHAWK_PORT` | `127.0.0.1` / `5000` | Where the API listens |

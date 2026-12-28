@@ -54,6 +54,16 @@ python download_models.py          # trained models, 93 MB, checksum-verified
 
 On macOS or Linux, start each part yourself: `python api.py` in `engine/`, then `./mvnw spring-boot:run` in `web/`.
 
+## Host it
+
+The [`Dockerfile`](Dockerfile) packs both parts into one container that runs in 512 MB of memory; only the web app is reachable.
+It was tested with the limits of Render's free plan: create a Web Service from this repository and choose Docker.
+
+```
+docker build -t phish-hawk .
+docker run -p 8080:8080 --memory 512m phish-hawk
+```
+
 ## Privacy and safety
 
 - Emails are not stored on the server. The list of recent checks lives in the browser tab and disappears when it closes.

@@ -1,0 +1,10 @@
+*
+!deploy
+!web/pom.xml
+!web/src/main
+!engine/api.py
+!engine/download_models.py
+!engine/requirements.txt
+!engine/phishhawk
+!engine/train/export_url.py
+**/__pycache__

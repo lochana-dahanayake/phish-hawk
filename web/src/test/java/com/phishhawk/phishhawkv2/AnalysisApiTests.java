@@ -4,6 +4,9 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.phishhawk.phishhawkv2.ai.AiClient;
 import com.phishhawk.phishhawkv2.ai.AiUnavailableException;
+import com.phishhawk.phishhawkv2.service.EmailAnalysisService;
+import com.phishhawk.phishhawkv2.web.AnalysisController;
+import com.phishhawk.phishhawkv2.web.RequestLimits;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -12,6 +15,7 @@ import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.nio.charset.StandardCharsets;
 
@@ -104,6 +108,20 @@ class AnalysisApiTests {
         mvc.perform(post("/api/v1/analyze/email-content").contentType(MediaType.TEXT_PLAIN).content("hello there"))
                 .andExpect(status().isServiceUnavailable())
                 .andExpect(jsonPath("$.error").value("The analysis engine is not reachable."));
+    }
+
+    @Test
+    void oneVisitorCannotSendUnlimitedRequests() throws Exception {
+        MockMvc limited = MockMvcBuilders.standaloneSetup(new AnalysisController(new EmailAnalysisService(aiClient, 1000), aiClient))
+                .addInterceptors(new RequestLimits(2, 1)).build();
+        when(aiClient.analyze(anyString(), anyBoolean())).thenReturn(verdict("safe", 1));
+        int[] expected = {200, 200, 429};   // one slot: the second only gets through because the first gave it back
+        for (int code : expected) {
+            limited.perform(post("/api/v1/analyze/email-content").header("X-Forwarded-For", "203.0.113.5")
+                    .contentType(MediaType.TEXT_PLAIN).content("hello")).andExpect(status().is(code));
+        }
+        limited.perform(post("/api/v1/analyze/email-content").header("X-Forwarded-For", "203.0.113.6")
+                .contentType(MediaType.TEXT_PLAIN).content("hello")).andExpect(status().isOk());
     }
 
     @Test

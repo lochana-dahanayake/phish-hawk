@@ -74,7 +74,7 @@ public class AiClient {
         } catch (HttpClientErrorException e) {
             throw new InvalidInputException(explanation(e));   // the engine rejected the input, and says why
         } catch (RestClientException e) {
-            throw new AiUnavailableException("The analysis engine is not running, so nothing was checked. Start it with run.ps1 and try again.", e);
+            throw new AiUnavailableException("The analysis engine is not answering, so nothing was checked. Try again in a minute.", e);
         }
         if (result == null || !result.hasNonNull("verdict")) {
             throw new AiUnavailableException("The analysis engine returned an unexpected response.", null);

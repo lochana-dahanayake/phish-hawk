@@ -94,4 +94,5 @@ def health():
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host=os.environ.get("PHISHHAWK_HOST", "127.0.0.1"), port=int(os.environ.get("PHISHHAWK_PORT", "5000")))
+    uvicorn.run(app, host=os.environ.get("PHISHHAWK_HOST", "127.0.0.1"), port=int(os.environ.get("PHISHHAWK_PORT", "5000")),
+                access_log=False)   # its lines would hold the names of uploaded files

@@ -32,14 +32,19 @@ class OnnxTextModel:
         pad = self.tokenizer.token_to_id("<pad>")
         self.tokenizer.enable_padding(pad_id=pad, pad_token="<pad>")
         options = ort.SessionOptions()
+        # Small servers: free memory after each run. Slightly slower, same answers.
+        low_memory = os.environ.get("PHISHHAWK_LOW_MEMORY", "0") == "1"
+        options.enable_cpu_mem_arena = options.enable_mem_pattern = not low_memory
         options.intra_op_num_threads = threads or int(os.environ.get("PHISHHAWK_THREADS", min(4, os.cpu_count() or 1)))
         self.session = ort.InferenceSession(str(path / "model.onnx"), options, providers=["CPUExecutionProvider"])
 
     def predict(self, texts: list[str]) -> list[float]:
         """Probability (0..1) that each text is phishing / scam."""
         probs: list[float] = []
-        for i in range(0, len(texts), 8):
-            batch = self.tokenizer.encode_batch(texts[i:i + 8])
+        # One at a time: the 8-bit model scales its numbers per batch, so a text's score would
+        # otherwise depend on which other texts happened to be read with it.
+        for text in texts:
+            batch = [self.tokenizer.encode(text)]
             ids = np.array([b.ids for b in batch], dtype=np.int64)
             mask = np.array([b.attention_mask for b in batch], dtype=np.int64)
             probs += _softmax_positive(self.session.run(None, {"input_ids": ids, "attention_mask": mask})[0])
